@@ -164,7 +164,7 @@ run=async function(raw){
   let r=parse(cmd);
   if(r.startsWith('Sorry, I did not understand'))r=await askAI(cmd);
   say(r)};(function(){const c=document.createElement('div');c.className='card glass';c.style.marginTop='14px';c.innerHTML='<label for="gkey" style="margin-top:0">Gemini API key</label><div class="row"><input id="gkey" type="password" placeholder="Paste your key"><button class="btn" id="saveG">Save</button></div>';$('#settings').appendChild(c);$('#gkey').value=localStorage.getItem('mj_gkey')||'';$('#saveG').onclick=()=>{localStorage.setItem('mj_gkey',$('#gkey').value.trim());toast('Key saved')}})();
-let chat=[];
+ chat=[];
 async function askAI(q){
   const key=localStorage.getItem('mj_gkey');
   if(!key)return'I need a Gemini key to chat. Add it in Settings.';
