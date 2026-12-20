@@ -182,4 +182,8 @@ run=async function(raw){
   hist.unshift(cmd);logConv('you',cmd);
   let r=parse(cmd);
   if(r.startsWith('Sorry, I did not understand'))r=await askAI(cmd);
-  say(r)};
+  say(r)};const _h2=heard;
+heard=function(text){
+  const t=text.trim().toLowerCase();
+  if(/wake up.{0,5}daddy'?s home/.test(t)){awakeUntil=Date.now()+8000;setOrb();say('Welcome home, sir. Jarvis is online.');return}
+  _h2(text)};
