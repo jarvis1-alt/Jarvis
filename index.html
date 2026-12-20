@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mars Jarvis</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <div class="brand">MARS <b>JARVIS</b></div>
+  <nav id="nav">
+    <button data-v="home" class="on">⌂ <span>Home</span></button>
+    <button data-v="memory">▤ <span>Memory</span></button>
+    <button data-v="tasks">✓ <span>Tasks</span></button>
+    <button data-v="voice">◉ <span>Voice</span></button>
+    <button data-v="settings">⚙ <span>Settings</span></button>
+  </nav>
+  <div id="sync"><i></i><b id="syncTxt" style="font-weight:400">Not connected to Drive</b></div>
+</aside>
+<main>
+<section id="home" class="on">
+  <h1>Good to see you.</h1>
+  <p class="sub">Say “Jarvis” followed by a command, or open Voice to talk.</p>
+  <div class="grid" id="stats"></div>
+  <div class="log glass"><h3>Recent activity</h3><div id="recent"></div></div>
+</section>
+<section id="memory">
+  <h1>Memory</h1><p class="sub">Notes saved to jarvis-data.json in your Google Drive.</p>
+  <div class="row"><textarea id="noteIn" placeholder="Write a note…" aria-label="New note"></textarea></div>
+  <div class="row" style="margin-top:10px"><button class="btn pri" id="addNote">Save note</button>
+    <input id="noteQ" placeholder="Search notes" aria-label="Search notes"></div>
+  <div class="list" id="notes"></div>
+</section>
+<section id="tasks">
+  <h1>Tasks</h1><p class="sub">Add, complete, delete and prioritise.</p>
+  <div class="row"><input id="taskIn" placeholder="New task" aria-label="New task">
+    <select id="taskP" aria-label="Priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select>
+    <button class="btn pri" id="addTask">Add task</button></div>
+  <div class="list" id="taskList"></div>
+</section>
+<section id="voice">
+  <h1>Voice console</h1><p class="sub">Wake word: <b id="wakeLbl">jarvis</b></p>
+  <div class="orbwrap"><div class="orb off" id="orb"><div class="core"></div></div></div>
+  <div id="state">Voice is off</div>
+  <div class="row" style="justify-content:center">
+    <button class="btn" id="listenBtn">Start listening</button>
+    <button class="btn" id="pttBtn">Push to talk</button>
+    <button class="btn" id="muteBtn">Mute</button>
+  </div>
+  <div class="row" style="margin-top:14px"><input id="cmdIn" placeholder="Or type a command" aria-label="Type a command"><button class="btn" id="cmdBtn">Run</button></div>
+  <p class="hint" id="srHint"></p>
+  <div class="logs"><div class="log glass"><h3>Command history</h3><div id="hist"></div></div>
+  <div class="log glass"><h3>Conversation</h3><div id="conv"></div></div></div>
+</section>
+<section id="settings">
+  <h1>Settings</h1><p class="sub">Connect Google Drive so Jarvis can remember.</p>
+  <div class="card glass">
+    <label for="cid">Google OAuth client ID</label>
+    <div class="row"><input id="cid" placeholder="123456-abc.apps.googleusercontent.com"><button class="btn" id="saveCid">Save</button></div>
+    <div class="row" style="margin-top:14px"><button class="btn pri" id="connect">Connect Google Drive</button><button class="btn" id="disconnect">Disconnect</button></div>
+  </div>
+  <div class="card glass" style="margin-top:14px">
+    <label for="wake">Wake word</label><input id="wake">
+    <label for="voiceSel">Jarvis voice</label><select id="voiceSel" style="width:100%"></select>
+    <label for="rate">Speaking speed</label><input type="range" id="rate" min=".6" max="1.6" step=".1">
+  </div>
+</section>
+</main>
+<div class="toast glass" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
