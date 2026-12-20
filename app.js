@@ -144,4 +144,23 @@ if(window.speechSynthesis)speechSynthesis.onvoiceschanged=fillVoices;
 $('#wake').onchange=e=>{db.settings.wake=e.target.value.trim().toLowerCase()||'jarvis';saveMemory()};
 $('#voiceSel').onchange=e=>{db.settings.voice=e.target.value;saveMemory()};
 $('#rate').onchange=e=>{db.settings.rate=+e.target.value;saveMemory()};
-loadSettingsUI();render();
+loadSettingsUI();render();(function(){const c=document.createElement('div');c.className='card glass';c.style.marginTop='14px';c.innerHTML='<label for="gkey" style="margin-top:0">Gemini API key</label><div class="row"><input id="gkey" type="password" placeholder="Paste your key"><button class="btn" id="saveG">Save</button></div>';$('#settings').appendChild(c);$('#gkey').value=localStorage.getItem('mj_gkey')||'';$('#saveG').onclick=()=>{localStorage.setItem('mj_gkey',$('#gkey').value.trim());toast('Key saved')}})();
+let chat=[];
+async function askAI(q){
+  const key=localStorage.getItem('mj_gkey');
+  if(!key)return'I need a Gemini key to chat. Add it in Settings.';
+  chat.push({role:'user',parts:[{text:q}]});chat=chat.slice(-12);
+  while(chat[0]&&chat[0].role!=='user')chat.shift();
+  try{
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify({systemInstruction:{parts:[{text:'You are Mars Jarvis, a calm, witty British personal assistant like Jarvis from Iron Man. Your answers are spoken aloud, so reply in one to three short sentences of plain text. No lists, no markdown.'}]},contents:chat})});
+    const d=await r.json();
+    if(!r.ok)throw new Error((d.error&&d.error.message)||r.status);
+    const a=((d.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim()||'I have no answer for that.';
+    chat.push({role:'model',parts:[{text:a}]});return a;
+  }catch(e){chat.pop();return'Sorry, my brain did not answer. '+e.message}}
+run=async function(raw){
+  const cmd=raw.trim().replace(/[.!?]+$/,'');if(!cmd)return;
+  hist.unshift(cmd);logConv('you',cmd);
+  let r=parse(cmd);
+  if(r.startsWith('Sorry, I did not understand'))r=await askAI(cmd);
+  say(r)};
