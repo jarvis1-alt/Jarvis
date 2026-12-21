@@ -25,7 +25,7 @@ async function loadMemory(){
 async function flush(){
   if(!token)return; if(!fileId)return createFile();
   await api(`https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)})}
-function saveMemory(){
+function saveMemory(){try{localStorage.setItem('mj_db',JSON.stringify(db))}catch(e){}
   render(); if(!token)return; clearTimeout(saveT); setSync('Saving…',0);
   saveT=setTimeout(()=>flush().then(()=>setSync('Synced with Drive',1)).catch(e=>setSync(e.message,2)),600)}
 function addMemory(col,item){item.id=uid();item.created=Date.now();db[col].push(item);saveMemory();return item}
