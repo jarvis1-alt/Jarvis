@@ -154,17 +154,39 @@ async function stopOffline(btn) {
 }
 
 /* ---------- download pack ---------- */
+/* Saves model files straight to the phone's cache one by one,
+   WITHOUT loading the model into memory (that was crashing at 99%). */
+async function saveFiles(repo, keep, label) {
+  const api = await fetch('https://huggingface.co/api/models/' + repo + '/tree/main?recursive=true');
+  if (!api.ok) throw new Error(label + ' list ' + api.status);
+  const files = (await api.json()).filter(f => f.type === 'file' && keep(f.path));
+  const cache = await caches.open('transformers-cache');
+  let i = 0;
+  for (const f of files) {
+    i++;
+    const url = 'https://huggingface.co/' + repo + '/resolve/main/' + f.path;
+    if (await cache.match(url)) continue;
+    msg(label + ': file ' + i + ' of ' + files.length + ' (' + f.path.split('/').pop() + ')');
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(f.path + ' ' + r.status);
+    await cache.put(url, r);
+  }
+}
+const brainFile = p => p.startsWith('onnx/')
+  ? (p.includes('q4f16') && !/vision|audio/.test(p))
+  : /\.(json|txt|jinja|model)$/.test(p);
+
 async function download() {
   try { await navigator.storage.persist(); } catch (e) {}
   const done = [];
   try {
     msg('Step 1 of 3: ears'); await loadEars(); done.push('ears');
     msg('Step 2 of 3: wake word'); await loadWake(); done.push('wake word');
-    msg('Step 3 of 3: brain (the big one)'); await loadBrain(); done.push('brain');
+    msg('Step 3 of 3: brain (the big one)'); await saveFiles(BRAIN, brainFile, 'brain'); done.push('brain');
   } catch (e) {
     return 'Download stopped after ' + (done.join(', ') || 'nothing') + ': ' + e.message;
   }
-  return 'Offline pack is ready, sir. Ears, wake word and brain are saved on this phone.';
+  return 'Offline pack is saved, sir. Reload the page now, then go offline.';
 }
 
 /* ---------- hook into app.js ---------- */
