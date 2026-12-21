@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mars Jarvis</title>
 <link rel="stylesheet" href="style.css">
-</head>
+</head><link rel="manifest" href="manifest.json">
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
 <body>
 <aside>
   <div class="brand">MARS <b>JARVIS</b></div>
