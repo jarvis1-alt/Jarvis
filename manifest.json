@@ -1,0 +1,8 @@
+{
+  "name": "Mars Jarvis",
+  "short_name": "Jarvis",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a0f1a",
+  "theme_color": "#0a0f1a"
+}
