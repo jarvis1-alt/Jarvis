@@ -4,7 +4,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const SCOPE='https://www.googleapis.com/auth/drive.file',FILE='jarvis-data.json';
 const blank=()=>({notes:[],tasks:[],research:[],settings:{wake:'jarvis',rate:1,voice:''},conversations:[]});
 let db=blank(),token=null,fileId=null,tokenClient=null,saveT=null,editing=null,noteQ='';
-let cfg={};try{cfg=JSON.parse(localStorage.getItem('mj_cfg')||'{}')}catch(e){}
+let cfg={};try{cfg=JSON.parse(localStorage.getItem('mj_cfg')||'{}')}catch(e){}try{const s=JSON.parse(localStorage.getItem('mj_db')||'null');if(s)db=normalize(s)}catch(e){}
 
 /* Google Drive memory */
 async function api(url,opt={}){
