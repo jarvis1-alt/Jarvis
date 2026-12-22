@@ -5,7 +5,7 @@
 const TF = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
 const OWW = 'https://cdn.jsdelivr.net/npm/openwakeword-wasm-browser@0.1.1/';
 const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/ort.wasm.min.mjs';
-const BRAIN = 'sunxanadu/Qwen3-1.7B-ONNX-web';
+const BRAIN = 'onnx-community/Qwen3-0.6B-ONNX';
 const EARS = 'onnx-community/moonshine-base-ONNX';
 
 let force = false, offOn = false, busy = false;
