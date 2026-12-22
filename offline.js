@@ -5,7 +5,7 @@
 const TF = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
 const OWW = 'https://cdn.jsdelivr.net/npm/openwakeword-wasm-browser@0.1.1/';
 const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/ort.wasm.min.mjs';
-const BRAIN = 'onnx-community/gemma-4-E2B-it-ONNX';
+const BRAIN = 'sunxanadu/Qwen3-1.7B-ONNX-web';
 const EARS = 'onnx-community/moonshine-base-ONNX';
 
 let force = false, offOn = false, busy = false;
@@ -65,7 +65,7 @@ async function think(q) {
   const sys = 'You are Jarvis, a loyal and concise voice assistant running offline on a phone. ' +
     'Answer in one to three short spoken sentences, no markdown. Say so if you are not sure.' +
     (notes ? '\nThe user\'s notes:\n' + notes : '') + (tasks ? '\nThe user\'s open tasks:\n' + tasks : '');
-  const msgs = [...mem.slice(-6), { role: 'user', content: sys + '\n\nUser says: ' + q }];
+    const msgs = [...mem.slice(-6), { role: 'user', content: sys + '\n\nUser says: ' + q + ' /no_think' }];
   const o = await g(msgs, { max_new_tokens: 160, do_sample: false });
   const a = clean(o[0].generated_text.at(-1).content) || 'I have no answer for that, sir.';
   mem.push({ role: 'user', content: q }, { role: 'assistant', content: a });
