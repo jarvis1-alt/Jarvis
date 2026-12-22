@@ -75,7 +75,7 @@ function heard(text){
 function say(text){
   logConv('jarvis',text);
   if(muted||!window.speechSynthesis)return;
-  const u=new SpeechSynthesisUtterance(text);u.rate=+db.settings.rate||1;u.lang='en-GB';u.pitch=0.85;(text);u.rate=+db.settings.rate||1;
+  const u=new SpeechSynthesisUtterance(text);u.rate=+db.settings.rate||1;u.lang='en-GB';u.pitch=0.6;(text);u.rate=+db.settings.rate||1;
   const v=speechSynthesis.getVoices().find(v=>v.name===db.settings.voice);if(v)u.voice=v;
   u.onstart=()=>{speaking=true;setOrb()};u.onend=u.onerror=()=>{speaking=false;setOrb()};
   speechSynthesis.speak(u)}
