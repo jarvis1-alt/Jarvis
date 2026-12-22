@@ -186,4 +186,4 @@ run=async function(raw){
 heard=function(text){
   const t=text.trim().toLowerCase();
   if(/wake up.{0,5}daddy'?s home/.test(t)){awakeUntil=Date.now()+8000;setOrb();say('Welcome home, sir. Jarvis is online.');return}
-  _h2(text)};
+  _h2(text)};document.addEventListener('click',()=>say('Welcome home, sir. All systems are ready.'),{once:true});
