@@ -36,7 +36,7 @@ function prog(name) {
 /* ---------- loaders (each downloads once, then comes from the phone) ---------- */
 const T = () => lib || (lib = import(TF).catch(e => { lib = null; throw e; }));
 const loadBrain = () => brainP || (brainP = T().then(t =>
-  t.pipeline('text-generation', BRAIN, { dtype: 'q4f16', device: 'webgpu', progress_callback: prog('brain') })
+    t.pipeline('text-generation', BRAIN, { dtype: 'q4', device: 'wasm', progress_callback: prog('brain') })
 ).catch(e => { brainP = null; throw e; }));
 const loadEars = () => earsP || (earsP = T().then(t =>
   t.pipeline('automatic-speech-recognition', EARS, { progress_callback: prog('ears') })
@@ -173,7 +173,7 @@ async function saveFiles(repo, keep, label) {
   }
 }
 const brainFile = p => p.startsWith('onnx/')
-  ? (p.includes('q4f16') && !/vision|audio/.test(p))
+    ? (p.includes('_q4.') && !/vision|audio/.test(p))
   : /\.(json|txt|jinja|model)$/.test(p);
 
 async function download() {
